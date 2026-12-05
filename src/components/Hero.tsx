@@ -21,16 +21,17 @@ export function Hero() {
     >
       <div className="flex flex-wrap items-center gap-6 md:gap-8">
         {/* Slight grow on hover — the one bit of motion in the hero. */}
-        <Image
-          src={profile.avatarUrl}
-          alt={texts.hero.photoAlt}
-          width={224}
-          height={224}
-          priority
-          quality={90}
-          sizes="(min-width: 768px) 224px, 136px"
-          className="size-[136px] rounded-full object-cover transition-transform duration-500 ease-soft hover:scale-[1.04] md:size-56"
-        />
+        <div className="relative aspect-[3/4] w-[168px] shrink-0 overflow-hidden rounded-[14px] border border-media-border bg-media md:w-64">
+          <Image
+            src={profile.avatarUrl}
+            alt={texts.hero.photoAlt}
+            fill
+            priority
+            quality={90}
+            sizes="(min-width: 768px) 256px, 168px"
+            className="object-cover transition-transform duration-500 ease-soft hover:scale-[1.04]"
+          />
+        </div>
         <div className="flex flex-col gap-1">
           <h1
             id="hero-title"
