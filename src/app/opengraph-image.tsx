@@ -48,7 +48,7 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "88px 96px 72px",
+          padding: "72px 96px 72px",
           backgroundColor: colors.background,
           color: colors.foreground,
           fontFamily: "Inter Tight",
