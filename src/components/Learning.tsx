@@ -11,7 +11,9 @@ export function Learning() {
 
   return (
     <Section id="learning" title={texts.title}>
-      <div className="flex flex-col gap-4">
+      {/* Stacked on phones, each item is three lines: more space between
+          items keeps a period from reading as part of the item above. */}
+      <div className="flex flex-col gap-6 md:gap-4">
         {learningItems.map((item) => {
           const content = item[locale];
 

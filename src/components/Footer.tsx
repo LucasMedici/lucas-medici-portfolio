@@ -3,6 +3,7 @@
 import { Arrow } from "@/components/ui/Arrow";
 import { profile } from "@/data/profile";
 import { t } from "@/data/translations";
+import { cn } from "@/lib/cn";
 import { inlineLink } from "@/lib/styles";
 import { useLocale } from "@/lib/useLocale";
 
@@ -16,7 +17,9 @@ export function Footer() {
       <p>
         © {year} {profile.name}. {texts.rights}
       </p>
-      <a href="#top" className={inlineLink}>
+      {/* Padding offset by negative margin: a ~40px touch target on phones
+          without moving the text. */}
+      <a href="#top" className={cn(inlineLink, "-my-3 py-3 md:my-0 md:py-0")}>
         {texts.backToTop} <Arrow direction="up" />
       </a>
     </footer>

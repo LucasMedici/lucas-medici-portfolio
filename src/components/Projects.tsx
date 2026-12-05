@@ -55,7 +55,9 @@ function ProjectCard({
         ) : null}
       </div>
 
-      <div className="flex items-baseline gap-4">
+      {/* Phones: the number sits above the title so the text uses the full
+          card width and lines up with the screenshot. */}
+      <div className="flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-4">
         <p className="shrink-0 font-mono text-[13px] text-accent">
           {String(index + 1).padStart(2, "0")}
         </p>

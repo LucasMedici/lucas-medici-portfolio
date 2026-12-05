@@ -36,7 +36,9 @@ function LanguageSwitch({ locale, label }: { readonly locale: Locale; readonly l
     <div
       role="group"
       aria-label={label}
-      className="inline-flex items-center rounded-full border border-chip p-0.5"
+      // 1px inset on phones so the pill (40px buttons) matches the 44px
+      // theme and menu buttons beside it.
+      className="inline-flex items-center rounded-full border border-chip p-px md:p-0.5"
     >
       {languages.map((language) => {
         const active = language.locale === locale;
@@ -183,7 +185,7 @@ export function Navbar() {
         scrolled || menuOpen ? "border-rule" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-18 max-w-[720px] items-center justify-between gap-4">
+      <div className="mx-auto flex h-16 max-w-[720px] items-center justify-between gap-4 md:h-18">
         <a href="#top" className="text-[17px] font-semibold tracking-[-0.01em]">
           {profile.name}
         </a>
@@ -242,14 +244,16 @@ export function Navbar() {
         <nav
           id="mobile-nav"
           aria-label={texts.menu.label}
-          className="mx-auto flex max-h-[calc(100dvh-4.5rem)] max-w-[720px] flex-col overflow-y-auto border-t border-rule pb-4 md:hidden"
+          // The last item has no rule of its own: the header's bottom hairline
+          // closes the list, instead of two lines 16px apart.
+          className="mx-auto flex max-h-[calc(100dvh-4rem)] max-w-[720px] flex-col overflow-y-auto border-t border-rule md:hidden"
         >
           {navItems.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="flex min-h-[52px] items-center justify-between border-b border-rule text-lg"
+              className="flex min-h-[52px] items-center justify-between border-b border-rule text-lg last:border-b-0"
             >
               {link.label}
               <span aria-hidden className="text-muted-foreground">
