@@ -13,7 +13,6 @@ export interface SocialLink {
 
 export interface Profile {
   readonly name: string;
-  readonly summary: string;
   readonly email: string;
   readonly avatarUrl: string;
   readonly socials: {
@@ -25,10 +24,6 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Lucas Medici",
-  summary:
-    "I'm a Software Engineer who builds end-to-end software systems and digital " +
-    "products, from understanding requirements and defining architecture to " +
-    "implementing, integrating, and delivering software to production.",
   email: "lucasrpmedici@gmail.com",
   avatarUrl: "/foto2.jpg",
   socials: {

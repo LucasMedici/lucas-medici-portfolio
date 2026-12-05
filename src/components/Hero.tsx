@@ -11,7 +11,6 @@ import { useLocale } from "@/lib/useLocale";
 export function Hero() {
   const locale = useLocale();
   const texts = t(locale);
-  const currentCompany = texts.experience.entries[0].company;
 
   return (
     <section
@@ -65,11 +64,7 @@ export function Hero() {
       </div>
 
       <p className="text-[19px] leading-[1.55] md:text-[21px]">
-        {texts.hero.summary} {texts.hero.currentRolePrefix}{" "}
-        <a href="#experience" className={inlineLink}>
-          {currentCompany}
-        </a>
-        .
+        {texts.hero.summary}
       </p>
     </section>
   );

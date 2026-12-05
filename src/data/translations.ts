@@ -30,16 +30,15 @@ const translations = {
       role: "Software Engineer",
       location: "Brazil",
       summary:
-        "I build systems end to end, from gathering requirements and designing the architecture to shipping to production.",
-      currentRolePrefix: "I currently lead backend and web development at",
+        "I build backend and web systems with Java, Spring Boot, Node.js, and TypeScript. Beyond the code, I handle the architecture and work with clients to define what gets built.",
       photoAlt: "Photo of Lucas Medici",
     },
     about: {
       title: "About",
       paragraphs: [
-        "I got into technology early, writing Minecraft plugins and making small games in Unity and Construct 2. That's how I found out I enjoyed programming. Since then, building software has gone from just a way to learn to one of the main ways I turn ideas into something real.",
+        "I got into technology early, writing Minecraft plugins and making small games in Unity and Construct 2. That's how I found out I enjoyed programming, and it eventually became my job.",
         "What I enjoy most at work are the problems that make you understand the context before jumping into code: figuring out the best approach, making technical decisions, and landing on simple solutions, even when the problem isn't.",
-        "Outside of code, I'm passionate about football: I follow it around the world and play it too. I'm into games and tech in general, and every now and then I turn an idea that comes from pure curiosity into a small project.",
+        "Outside of code, I'm passionate about football: I follow leagues from all over the world and play it too. I'm into games and tech in general, and every now and then I turn an idea that comes from pure curiosity into a small project.",
       ],
     },
     experience: {
@@ -51,14 +50,14 @@ const translations = {
           role: "Lead Developer & Project Manager",
           period: "2024 - Present",
           summary:
-            "From intern to tech lead: I'm responsible for API architecture, business rules, and " +
-            "integrations across the backend and web systems, and I manage two projects focused on " +
-            "reducing water loss in Brazilian cities.",
+            "I joined as an intern and I'm now the team's main developer. I own the API architecture, " +
+            "business rules, and integrations across the backend and web systems, and I also manage " +
+            "projects.",
           highlights: [
-            "Led the migration of a legacy Visual Basic system to a web platform for mapping water networks.",
+            "Led the migration of a legacy Visual Basic system to a web platform.",
             "Designed the architecture of the work order system: REST APIs, status workflows, and business rules.",
             "Contributed to the IoT monitoring platform, with Python services and anomaly detection.",
-            "Work directly with stakeholders to gather requirements.",
+            "Gather requirements directly with clients and users.",
           ],
           stack: [
             "Next.js",
@@ -99,7 +98,7 @@ const translations = {
       title: "Want to build something?",
       description:
         "The fastest ways to reach me. I'm always up for a chat, whether it's about a project, a role, or an idea that's still on the drawing board.",
-      cardTitle: "Have a project in mind?",
+      cardTitle: "Email is the fastest way",
       cardDescriptionPrefix: "Drop me a line at ",
       cardDescriptionSuffix: " and I'll get back to you as soon as possible.",
       sendEmail: "Send an email",
@@ -133,14 +132,13 @@ const translations = {
       role: "Engenheiro de Software",
       location: "Brasil",
       summary:
-        "Construo sistemas de ponta a ponta, do levantamento de requisitos e da arquitetura até a entrega em produção.",
-      currentRolePrefix: "Hoje lidero o desenvolvimento backend e web na",
+        "Desenvolvo sistemas backend e web com Java, Spring Boot, Node.js e TypeScript. Além do código, cuido da arquitetura e trabalho junto com o cliente para definir o que vai ser construído.",
       photoAlt: "Foto de Lucas Medici",
     },
     about: {
       title: "Sobre",
       paragraphs: [
-        "Meu interesse por tecnologia começou cedo, desenvolvendo plugins para Minecraft e pequenos jogos em Unity e Construct 2. Foi criando essas coisas que descobri o gosto por programação. Desde então, construir software deixou de ser só um jeito de aprender e virou uma das minhas principais formas de transformar ideias em algo real.",
+        "Meu interesse por tecnologia começou cedo, desenvolvendo plugins para Minecraft e pequenos jogos em Unity e Construct 2. Foi criando essas coisas que descobri o gosto por programação, e de lá pra cá isso virou minha profissão.",
         "O que mais gosto no trabalho são os problemas que exigem entender o contexto antes de sair escrevendo código: pensar na melhor abordagem, tomar decisões técnicas e chegar a soluções simples, mesmo quando o problema não é.",
         "Fora do código, sou apaixonado por futebol: acompanho o que rola pelo mundo todo e também jogo. Curto games e tecnologia em geral, e de vez em quando transformo alguma ideia que surge por curiosidade em um pequeno projeto.",
       ],
@@ -154,14 +152,14 @@ const translations = {
           role: "Desenvolvedor Líder & Gestor de Projetos",
           period: "2024 - hoje",
           summary:
-            "De estagiário a líder técnico: cuido da arquitetura de APIs, regras de negócio e " +
-            "integrações dos sistemas backend e web, e faço a gestão de dois projetos de redução " +
-            "de perdas de água em cidades brasileiras.",
+            "Entrei como estagiário e hoje sou o principal desenvolvedor do time. Cuido da arquitetura " +
+            "das APIs, das regras de negócio e das integrações dos sistemas backend e web, e também " +
+            "faço a gestão de projetos.",
           highlights: [
-            "Liderei a migração de um sistema legado em Visual Basic para uma plataforma web de mapeamento de redes de água.",
+            "Liderei a migração de um sistema legado em Visual Basic para uma plataforma web.",
             "Arquitetei o sistema de ordens de serviço: APIs REST, fluxos de status e regras de negócio.",
             "Participei do desenvolvimento da plataforma de monitoramento IoT, com serviços em Python e detecção de anomalias.",
-            "Atuo diretamente com stakeholders no levantamento de requisitos.",
+            "Levanto requisitos direto com os clientes e usuários dos sistemas.",
           ],
           stack: [
             "Next.js",
@@ -202,7 +200,7 @@ const translations = {
       title: "Quer construir algo?",
       description:
         "As formas mais rápidas de falar comigo. Estou sempre disposto a bater um papo, seja sobre um projeto, uma vaga ou uma ideia que ainda está no papel.",
-      cardTitle: "Tem um projeto em mente?",
+      cardTitle: "O jeito mais rápido é por e-mail",
       cardDescriptionPrefix: "Me manda uma mensagem em ",
       cardDescriptionSuffix: " e eu retorno o mais rápido possível.",
       sendEmail: "Enviar um e-mail",
