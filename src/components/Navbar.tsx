@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { profile } from "@/data/profile";
 import { t } from "@/data/translations";
@@ -17,6 +17,8 @@ const navHrefs = [
   "#about",
   "#contact",
 ] as const;
+
+const sectionIds = navHrefs.map((href) => href.slice(1));
 
 /** Language names stay in their own language, whatever the current locale. */
 const languages: readonly {
@@ -99,10 +101,65 @@ function subscribeToScroll(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
+/**
+ * Id of the section being read: the one crossing a thin line 35% down the
+ * viewport, so a section only takes over once its heading has scrolled
+ * well into view (and right after a nav click lands on it). Null while the
+ * hero is on screen. Once the footer is fully visible the last section wins, since a
+ * short final section may never reach the band.
+ */
+function useActiveSection(ids: readonly string[]): string | null {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const visible = new Set<string>();
+    let atBottom = false;
+
+    const update = (): void => {
+      setActive(
+        atBottom ? (ids[ids.length - 1] ?? null) : (ids.find((id) => visible.has(id)) ?? null),
+      );
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        update();
+      },
+      { rootMargin: "-35% 0px -64% 0px" },
+    );
+    for (const id of ids) {
+      const section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    }
+
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => {
+        atBottom = entry?.isIntersecting ?? false;
+        update();
+      },
+      { threshold: 1 },
+    );
+    const footer = document.querySelector("footer");
+    if (footer) footerObserver.observe(footer);
+
+    return () => {
+      sectionObserver.disconnect();
+      footerObserver.disconnect();
+    };
+  }, [ids]);
+
+  return active;
+}
+
 export function Navbar() {
   const locale = useLocale();
   const texts = t(locale);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const activeSection = useActiveSection(sectionIds);
   const scrolled = useSyncExternalStore(
     subscribeToScroll,
     () => window.scrollY > 8,
@@ -126,25 +183,37 @@ export function Navbar() {
         scrolled || menuOpen ? "border-rule" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[720px] items-center justify-between gap-4">
-        <a href="#top" className="font-semibold">
+      <div className="mx-auto flex h-18 max-w-[720px] items-center justify-between gap-4">
+        <a href="#top" className="text-[17px] font-semibold tracking-[-0.01em]">
           {profile.name}
         </a>
 
         <div className="flex items-center gap-2 md:gap-4">
           <nav
             aria-label={texts.menu.label}
-            className="hidden items-center gap-4 text-sm md:flex"
+            className="hidden items-center text-[15px] md:-mx-2.5 md:flex"
           >
-            {navItems.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navItems.map((link) => {
+              const current = link.href.slice(1) === activeSection;
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={current ? "location" : undefined}
+                  className={cn(
+                    // Every link carries the pill's padding and border so the
+                    // row never shifts when the highlight moves.
+                    "inline-flex h-8 items-center rounded-full border px-2.5 transition-colors duration-300 hover:text-foreground",
+                    current
+                      ? "border-chip bg-media text-foreground"
+                      : "border-transparent text-muted-foreground",
+                  )}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           <span aria-hidden className="hidden h-5 w-px bg-rule md:block" />
@@ -173,7 +242,7 @@ export function Navbar() {
         <nav
           id="mobile-nav"
           aria-label={texts.menu.label}
-          className="mx-auto flex max-h-[calc(100dvh-4rem)] max-w-[720px] flex-col overflow-y-auto border-t border-rule pb-4 md:hidden"
+          className="mx-auto flex max-h-[calc(100dvh-4.5rem)] max-w-[720px] flex-col overflow-y-auto border-t border-rule pb-4 md:hidden"
         >
           {navItems.map((link) => (
             <a
