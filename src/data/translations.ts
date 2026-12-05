@@ -37,7 +37,6 @@ const translations = {
       title: "About",
       paragraphs: [
         "I got into technology early, writing Minecraft plugins and making small games in Unity and Construct 2. That's how I found out I enjoyed programming, and it eventually became my job.",
-        "What I enjoy most at work are the problems that make you understand the context before jumping into code: figuring out the best approach, making technical decisions, and landing on simple solutions, even when the problem isn't.",
         "Outside of code, I'm passionate about football: I follow leagues from all over the world and play it too. I'm into games and tech in general, and every now and then I turn an idea that comes from pure curiosity into a small project.",
       ],
     },
@@ -139,7 +138,6 @@ const translations = {
       title: "Sobre",
       paragraphs: [
         "Meu interesse por tecnologia começou cedo, desenvolvendo plugins para Minecraft e pequenos jogos em Unity e Construct 2. Foi criando essas coisas que descobri o gosto por programação, e de lá pra cá isso virou minha profissão.",
-        "O que mais gosto no trabalho são os problemas que exigem entender o contexto antes de sair escrevendo código: pensar na melhor abordagem, tomar decisões técnicas e chegar a soluções simples, mesmo quando o problema não é.",
         "Fora do código, sou apaixonado por futebol: acompanho o que rola pelo mundo todo e também jogo. Curto games e tecnologia em geral, e de vez em quando transformo alguma ideia que surge por curiosidade em um pequeno projeto.",
       ],
     },
