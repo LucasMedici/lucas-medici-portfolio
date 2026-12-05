@@ -1,4 +1,4 @@
-# lucasmedici.vercel.app
+# Lucas Medici
 
 [English](README.md) | **Português**
 
