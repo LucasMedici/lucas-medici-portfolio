@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   images: {
-    // 90 is used by the hero photo, whose foliage background blurs at 75.
-    qualities: [75, 90],
+    // 100 is used by the hero photo, whose foliage background blurs at 75.
+    qualities: [75, 100],
   },
 };
 
