@@ -27,7 +27,7 @@ export function Hero() {
           width={224}
           height={224}
           priority
-          quality={90}
+          quality={100}
           sizes="(min-width: 768px) 224px, 136px"
           className="size-[136px] rounded-full object-cover transition-transform duration-500 ease-soft hover:scale-[1.04] md:size-56"
         />
