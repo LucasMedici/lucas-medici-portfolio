@@ -1,58 +1,24 @@
-# Lucas Medici · Portfolio
+# Portfolio
 
-[Português](README.pt-BR.md) · **English**
+**English** | [Português](README.pt-BR.md)
 
-My personal site: experience, projects, education and stack, in Portuguese and English.
-
-**[lucasmedici.vercel.app](https://lucasmedici.vercel.app)**
+Source code of my personal website, [lucasmedici.vercel.app](https://lucasmedici.vercel.app).
 
 <p>
-  <img src="docs/screenshot-light.png" alt="Portfolio home page in light theme" width="49%" />
-  <img src="docs/screenshot-dark.png" alt="Portfolio home page in dark theme" width="49%" />
+  <img src="docs/screenshot-light.png" alt="Home page in the light theme" width="49%" />
+  <img src="docs/screenshot-dark.png" alt="Home page in the dark theme" width="49%" />
 </p>
 
-## Stack
+It is a single page with my experience, projects, education, stack and contact details, in English and Portuguese, with a light and a dark theme.
 
-- [Next.js 16](https://nextjs.org) (App Router) and React 19
-- TypeScript
+## Tech stack
+
+- Next.js 16 (App Router), React 19 and TypeScript
 - Tailwind CSS 4
-- react-icons and lucide-react for icons
-- `next/og` for the share image, Vercel Analytics
-- Hosted on [Vercel](https://vercel.com)
+- lucide-react and react-icons
+- Vercel for hosting and analytics
 
-## Features
-
-- **Portuguese and English.** The language follows the browser on the first visit and can be switched with the PT | EN toggle; the choice is remembered.
-- **Light and dark themes.** The theme follows the system setting and can be switched with the sun/moon button. Both are applied before the first paint, so there's no flash of the wrong theme or language.
-- **Responsive.** Same content on desktop and mobile, with a menu for small screens.
-- **SEO.** Canonical URL, `robots.txt`, `sitemap.xml`, `Person` JSON-LD and a generated Open Graph image.
-
-## Project structure
-
-```text
-src/
-├── app/          # layout, page, metadata, robots, sitemap, OG image, global styles
-├── components/   # one component per page section (Hero, Experience, Projects…)
-├── data/         # all site content (see below)
-└── lib/          # theme and language hooks, head scripts, SEO helpers
-public/           # profile photo and project screenshots
-```
-
-## Editing the content
-
-All text lives in `src/data/`, so content changes don't touch the components:
-
-| File | What it holds |
-|---|---|
-| `translations.ts` | Interface copy, hero, experience, about and contact, in `pt-br` and `en` |
-| `projects.ts` | Projects: image, stack, links, and name and tagline per language |
-| `learning.ts` | Degree and courses |
-| `skills.ts` | Stack section, grouped by category |
-| `profile.ts` | Name, photo, e-mail and social links |
-
-Portuguese is the source text; each entry has its English version next to it.
-
-## Running locally
+## Getting started
 
 Requires Node.js 20.9 or later.
 
@@ -63,27 +29,54 @@ npm install
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+The site runs at [http://localhost:3000](http://localhost:3000).
 
-| Script | What it does |
-|---|---|
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates the production build |
 | `npm run start` | Serves the production build |
-| `npm run lint` | ESLint |
+| `npm run lint` | Runs ESLint |
 
-## Deploy
+## Project structure
 
-Every push to `main` deploys to Vercel; pull requests get a preview URL. Previews are kept out of search engines by `robots.txt`.
+```text
+src/
+├── app/           # layout, home page, metadata, robots.txt, sitemap and Open Graph image
+├── assets/fonts/  # fonts used to render the Open Graph image
+├── components/    # one component per page section, shared pieces in ui/
+├── data/          # site content
+└── lib/           # theme and language hooks, head scripts, SEO helpers
+public/            # profile photo and project images
+docs/              # README screenshots
+```
 
-The canonical domain defaults to `https://lucasmedici.vercel.app`. To use another domain, set `NEXT_PUBLIC_SITE_URL` in the Vercel project.
+All the copy lives in `src/data/`, so changing the content does not touch the components:
 
-## Contact
+| File | Contents |
+| --- | --- |
+| `translations.ts` | Interface text, hero, experience, about and contact |
+| `projects.ts` | Projects: image, stack, links, name and description |
+| `learning.ts` | Degree and courses |
+| `skills.ts` | Stack, grouped by category |
+| `profile.ts` | Name, photo, email and social links |
 
-- [LinkedIn](https://www.linkedin.com/in/lucasmedici)
-- [GitHub](https://github.com/LucasMedici)
-- lucasrpmedici@gmail.com
+Portuguese is the source text, and each entry keeps its English version next to it.
 
----
+## Language and theme
 
-© Lucas Medici. All rights reserved. The source is public for reference; the content, photos and screenshots are mine.
+On the first visit, the language follows the browser (any Portuguese locale gets Portuguese, everything else gets English) and the theme follows the system setting. Both can be changed in the header, and the choice is saved in `localStorage`.
+
+The HTML is rendered in Portuguese. Two inline scripts in `<head>` run before the first paint: `themeScript.ts` sets the theme, and `localeScript.ts` keeps the page hidden until React renders the English copy. This way the page never flashes the wrong theme or language.
+
+## Deployment
+
+Vercel deploys every push to `main`, and each pull request gets a preview URL. Preview builds serve a `robots.txt` that blocks crawlers.
+
+The page has a canonical URL, a sitemap, `Person` JSON-LD and an Open Graph image generated with `next/og`. They all use `https://lucasmedici.vercel.app` by default; set `NEXT_PUBLIC_SITE_URL` to use another domain.
+
+## License
+
+All rights reserved. The code is public for reference; the content, photos and images are mine.
+
+Contact: [LinkedIn](https://www.linkedin.com/in/lucasmedici) · [GitHub](https://github.com/LucasMedici) · lucasrpmedici@gmail.com

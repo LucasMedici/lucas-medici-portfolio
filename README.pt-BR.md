@@ -1,58 +1,24 @@
-# Lucas Medici · Portfólio
+# Portfólio
 
-**Português** · [English](README.md)
+[English](README.md) | **Português**
 
-Meu site pessoal: experiência, projetos, formação e stack, em português e inglês.
-
-**[lucasmedici.vercel.app](https://lucasmedici.vercel.app)**
+Código do meu site pessoal, [lucasmedici.vercel.app](https://lucasmedici.vercel.app).
 
 <p>
-  <img src="docs/screenshot-light.png" alt="Página inicial do portfólio no tema claro" width="49%" />
-  <img src="docs/screenshot-dark.png" alt="Página inicial do portfólio no tema escuro" width="49%" />
+  <img src="docs/screenshot-light.png" alt="Página inicial no tema claro" width="49%" />
+  <img src="docs/screenshot-dark.png" alt="Página inicial no tema escuro" width="49%" />
 </p>
+
+É uma página única com minha experiência, projetos, formação, stack e contato, em português e inglês, com tema claro e escuro.
 
 ## Stack
 
-- [Next.js 16](https://nextjs.org) (App Router) e React 19
-- TypeScript
+- Next.js 16 (App Router), React 19 e TypeScript
 - Tailwind CSS 4
-- react-icons e lucide-react para os ícones
-- `next/og` para a imagem de compartilhamento, Vercel Analytics
-- Hospedado na [Vercel](https://vercel.com)
+- lucide-react e react-icons
+- Vercel para hospedagem e analytics
 
-## Recursos
-
-- **Português e inglês.** O idioma segue o navegador na primeira visita e pode ser trocado no botão PT | EN; a escolha fica salva.
-- **Tema claro e escuro.** O tema segue a configuração do sistema e pode ser trocado no botão de sol/lua. Os dois são aplicados antes da primeira pintura, então a página não pisca no tema ou idioma errado.
-- **Responsivo.** O mesmo conteúdo no desktop e no celular, com menu para telas pequenas.
-- **SEO.** URL canônica, `robots.txt`, `sitemap.xml`, JSON-LD de `Person` e imagem de Open Graph gerada no build.
-
-## Estrutura do projeto
-
-```text
-src/
-├── app/          # layout, página, metadados, robots, sitemap, imagem OG, estilos globais
-├── components/   # um componente por seção da página (Hero, Experience, Projects…)
-├── data/         # todo o conteúdo do site (veja abaixo)
-└── lib/          # hooks de tema e idioma, scripts do <head>, helpers de SEO
-public/           # foto de perfil e prints dos projetos
-```
-
-## Editando o conteúdo
-
-Todo o texto fica em `src/data/`, então mudar conteúdo não mexe nos componentes:
-
-| Arquivo | O que tem |
-|---|---|
-| `translations.ts` | Textos da interface, hero, experiência, sobre e contato, em `pt-br` e `en` |
-| `projects.ts` | Projetos: imagem, stack, links e nome e descrição por idioma |
-| `learning.ts` | Graduação e cursos |
-| `skills.ts` | Seção de stack, agrupada por categoria |
-| `profile.ts` | Nome, foto, e-mail e redes sociais |
-
-O português é o texto de origem; cada item tem a versão em inglês ao lado.
-
-## Rodando localmente
+## Como rodar
 
 Precisa do Node.js 20.9 ou mais recente.
 
@@ -63,27 +29,54 @@ npm install
 npm run dev
 ```
 
-Depois é só abrir [http://localhost:3000](http://localhost:3000).
+O site abre em [http://localhost:3000](http://localhost:3000).
 
-| Script | O que faz |
-|---|---|
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção |
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera o build de produção |
 | `npm run start` | Serve o build de produção |
-| `npm run lint` | ESLint |
+| `npm run lint` | Roda o ESLint |
+
+## Estrutura do projeto
+
+```text
+src/
+├── app/           # layout, página inicial, metadados, robots.txt, sitemap e imagem de Open Graph
+├── assets/fonts/  # fontes usadas para gerar a imagem de Open Graph
+├── components/    # um componente por seção da página, peças compartilhadas em ui/
+├── data/          # conteúdo do site
+└── lib/           # hooks de tema e idioma, scripts do <head>, helpers de SEO
+public/            # foto de perfil e imagens dos projetos
+docs/              # prints do README
+```
+
+Todo o texto fica em `src/data/`, então mudar o conteúdo não mexe nos componentes:
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `translations.ts` | Textos da interface, hero, experiência, sobre e contato |
+| `projects.ts` | Projetos: imagem, stack, links, nome e descrição |
+| `learning.ts` | Graduação e cursos |
+| `skills.ts` | Stack, agrupada por categoria |
+| `profile.ts` | Nome, foto, e-mail e redes sociais |
+
+O português é o texto de origem, e cada item guarda a versão em inglês ao lado.
+
+## Idioma e tema
+
+Na primeira visita, o idioma segue o navegador (qualquer variante de português abre em português, o resto em inglês) e o tema segue a configuração do sistema. Os dois podem ser trocados no cabeçalho, e a escolha fica salva no `localStorage`.
+
+O HTML é renderizado em português. Dois scripts inline no `<head>` rodam antes da primeira pintura: o `themeScript.ts` aplica o tema e o `localeScript.ts` esconde a página até o React renderizar o texto em inglês. Assim a página nunca pisca no tema ou idioma errado.
 
 ## Deploy
 
-Cada push na `main` faz deploy na Vercel; pull requests ganham uma URL de preview. Os previews ficam fora dos buscadores pelo `robots.txt`.
+A Vercel faz deploy de cada push na `main`, e cada pull request ganha uma URL de preview. Os builds de preview servem um `robots.txt` que bloqueia os buscadores.
 
-O domínio canônico padrão é `https://lucasmedici.vercel.app`. Para usar outro domínio, defina `NEXT_PUBLIC_SITE_URL` no projeto da Vercel.
+A página tem URL canônica, sitemap, JSON-LD de `Person` e imagem de Open Graph gerada com `next/og`. Todos usam `https://lucasmedici.vercel.app` por padrão; para usar outro domínio, defina `NEXT_PUBLIC_SITE_URL`.
 
-## Contato
+## Licença
 
-- [LinkedIn](https://www.linkedin.com/in/lucasmedici)
-- [GitHub](https://github.com/LucasMedici)
-- lucasrpmedici@gmail.com
+Todos os direitos reservados. O código é público para consulta; o conteúdo, as fotos e as imagens são meus.
 
----
-
-© Lucas Medici. Todos os direitos reservados. O código é público para consulta; o conteúdo, as fotos e os prints são meus.
+Contato: [LinkedIn](https://www.linkedin.com/in/lucasmedici) · [GitHub](https://github.com/LucasMedici) · lucasrpmedici@gmail.com
