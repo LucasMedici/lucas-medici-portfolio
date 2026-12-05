@@ -35,11 +35,11 @@ export const projects: readonly Project[] = [
       },
     ],
     en: {
-      name: "Finance Assistant",
+      name: "Jorge · Finance Assistant",
       tagline: "Personal finance, as simple as a conversation. An offline-first app with its own backend and spending reports by category.",
     },
     "pt-br": {
-      name: "Assistente Financeiro",
+      name: "Jorge · Assistente Financeiro",
       tagline: "Finanças pessoais, simples como uma conversa. App offline-first com backend próprio e relatórios por categoria.",
     },
   },

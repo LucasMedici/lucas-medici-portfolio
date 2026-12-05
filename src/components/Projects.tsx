@@ -6,6 +6,7 @@ import { Arrow } from "@/components/ui/Arrow";
 import { SectionTitle } from "@/components/ui/Section";
 import { projects, type Project } from "@/data/projects";
 import { t } from "@/data/translations";
+import { cn } from "@/lib/cn";
 import { externalLinkProps, inlineLink } from "@/lib/styles";
 import { type Locale, useLocale } from "@/lib/useLocale";
 
@@ -13,21 +14,42 @@ interface ProjectCardProps {
   readonly project: Project;
   readonly index: number;
   readonly locale: Locale;
+  /** Spans both columns with the screenshot beside the text (md and up). */
+  readonly highlighted?: boolean;
 }
 
-function ProjectCard({ project, index, locale }: ProjectCardProps) {
+function ProjectCard({
+  project,
+  index,
+  locale,
+  highlighted = false,
+}: ProjectCardProps) {
   const content = project[locale];
   const primaryLink = project.links[0];
 
   return (
-    <article className="group relative flex flex-col gap-[18px] rounded-[14px] border border-chip p-3 pb-[18px] transition-colors duration-300 hover:border-card-hover-border hover:bg-card-hover md:p-4 md:pb-[22px]">
-      <div className="relative aspect-video overflow-hidden rounded-[10px] border border-media-border bg-media">
+    <article
+      className={cn(
+        "group relative flex flex-col gap-[18px] rounded-[14px] border border-chip p-3 pb-[18px] transition-colors duration-300 hover:border-card-hover-border hover:bg-card-hover md:p-4 md:pb-[22px]",
+        highlighted && "md:col-span-2 md:flex-row md:items-center md:gap-8 md:pb-4",
+      )}
+    >
+      <div
+        className={cn(
+          "relative aspect-video overflow-hidden rounded-[10px] border border-media-border bg-media",
+          highlighted && "md:w-[56%] md:shrink-0",
+        )}
+      >
         {project.image ? (
           <Image
             src={project.image}
             alt=""
             fill
-            sizes="(min-width: 768px) 450px, 100vw"
+            sizes={
+              highlighted
+                ? "(min-width: 768px) 520px, 100vw"
+                : "(min-width: 768px) 450px, 100vw"
+            }
             className="object-cover transition-transform duration-500 ease-soft group-hover:scale-[1.04]"
           />
         ) : null}
@@ -75,7 +97,9 @@ function ProjectCard({ project, index, locale }: ProjectCardProps) {
 
 /**
  * Projects break out of the 720px text column into a wider two-column grid
- * so the screenshots carry more weight than the rest of the page.
+ * so the screenshots carry more weight than the rest of the page. The first
+ * project spans both columns, which keeps an odd count from leaving one card
+ * alone on the last row.
  */
 export function Projects() {
   const locale = useLocale();
@@ -99,6 +123,7 @@ export function Projects() {
             project={project}
             index={index}
             locale={locale}
+            highlighted={index === 0}
           />
         ))}
       </div>
