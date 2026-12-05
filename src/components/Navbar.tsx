@@ -186,14 +186,17 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-[720px] items-center justify-between gap-4 md:h-18">
-        <a href="#top" className="text-[17px] font-semibold tracking-[-0.01em]">
+        <a
+          href="#top"
+          className="text-[17px] font-semibold tracking-[-0.01em] md:shrink-0 md:whitespace-nowrap"
+        >
           {profile.name}
         </a>
 
-        <div className="flex items-center gap-2 md:gap-4">
+        <div className="flex items-center gap-2 md:gap-3">
           <nav
             aria-label={texts.menu.label}
-            className="hidden items-center text-[15px] md:-mx-2.5 md:flex"
+            className="hidden items-center text-[15px] md:-mx-2 md:flex"
           >
             {navItems.map((link) => {
               const current = link.href.slice(1) === activeSection;
@@ -206,7 +209,7 @@ export function Navbar() {
                   className={cn(
                     // Every link carries the pill's padding and border so the
                     // row never shifts when the highlight moves.
-                    "inline-flex h-8 items-center rounded-full border px-2.5 transition-colors duration-300 hover:text-foreground",
+                    "inline-flex h-8 items-center rounded-full border px-2 transition-colors duration-300 hover:text-foreground",
                     current
                       ? "border-chip bg-media text-foreground"
                       : "border-transparent text-muted-foreground",
