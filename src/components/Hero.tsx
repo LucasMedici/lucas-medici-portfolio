@@ -21,14 +21,14 @@ export function Hero() {
     >
       <div className="flex flex-wrap items-center gap-6 md:gap-8">
         {/* Slight grow on hover — the one bit of motion in the hero. */}
-        <div className="relative aspect-[3/4] w-[168px] shrink-0 overflow-hidden rounded-[14px] border border-media-border bg-media md:w-64">
+        <div className="relative size-40 shrink-0 overflow-hidden rounded-[14px] border border-media-border bg-media md:size-72">
           <Image
             src={profile.avatarUrl}
             alt={texts.hero.photoAlt}
             fill
             priority
-            quality={90}
-            sizes="(min-width: 768px) 256px, 168px"
+            quality={100}
+            sizes="(min-width: 768px) 288px, 160px"
             className="object-cover transition-transform duration-500 ease-soft hover:scale-[1.04]"
           />
         </div>
@@ -42,6 +42,25 @@ export function Hero() {
           <p className="text-muted-foreground">
             {texts.hero.role} · {texts.hero.location}
           </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+            <a
+              href={profile.socials.github.href}
+              className={inlineLink}
+              {...externalLinkProps}
+            >
+              {profile.socials.github.label} <Arrow />
+            </a>
+            <a
+              href={profile.socials.linkedin.href}
+              className={inlineLink}
+              {...externalLinkProps}
+            >
+              {profile.socials.linkedin.label} <Arrow />
+            </a>
+            <a href={profile.socials.email.href} className={inlineLink}>
+              {profile.email}
+            </a>
+          </div>
         </div>
       </div>
 
@@ -52,26 +71,6 @@ export function Hero() {
         </a>
         .
       </p>
-
-      <div className="flex flex-wrap gap-5 text-[15px]">
-        <a
-          href={profile.socials.github.href}
-          className={inlineLink}
-          {...externalLinkProps}
-        >
-          {profile.socials.github.label} <Arrow />
-        </a>
-        <a
-          href={profile.socials.linkedin.href}
-          className={inlineLink}
-          {...externalLinkProps}
-        >
-          {profile.socials.linkedin.label} <Arrow />
-        </a>
-        <a href={profile.socials.email.href} className={inlineLink}>
-          {profile.email}
-        </a>
-      </div>
     </section>
   );
 }
