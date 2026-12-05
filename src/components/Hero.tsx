@@ -26,17 +26,16 @@ export function Hero() {
       className="mx-auto flex max-w-[720px] flex-col gap-7 pt-6 pb-14 md:pt-16 md:pb-[72px]"
     >
       <div className="flex flex-wrap items-center gap-6 md:gap-8">
-        {/* Phones: the photo fills the column, since a small square leaves
-            the full-body framing tiny and an empty gap beside it.
-            Slight grow on hover — the one bit of motion in the hero. */}
-        <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-[14px] border border-media-border bg-media md:size-72">
+        {/* Phones: 280px (up from 160px) so the full-body framing is not
+            tiny. Slight grow on hover — the one bit of motion in the hero. */}
+        <div className="relative size-70 shrink-0 overflow-hidden rounded-[14px] border border-media-border bg-media md:size-72">
           <Image
             src={profile.avatarUrl}
             alt={texts.hero.photoAlt}
             fill
             priority
             quality={100}
-            sizes="(min-width: 768px) 288px, calc(100vw - 40px)"
+            sizes="(min-width: 768px) 288px, 280px"
             className="object-cover transition-transform duration-500 ease-soft hover:scale-[1.04]"
           />
         </div>
