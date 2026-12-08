@@ -22,7 +22,7 @@ export const siteTitle = `${profile.name} · ${ptBr.hero.role}`;
 // Approved by the owner (issue #2): name, role and main technologies, for
 // search results and link previews.
 export const siteDescription =
-  "Lucas Medici, engenheiro de software. Desenvolvo sistemas backend e web com Java, Spring Boot, Node.js e TypeScript.";
+  "Lucas Medici, engenheiro de software. Desenvolvo sistemas backend e web com Java, Spring Boot, Node.js e TypeScript, e funcionalidades com IA e LLMs.";
 
 export const siteRole = ptBr.hero.role;
 export const siteLocation = ptBr.hero.location;

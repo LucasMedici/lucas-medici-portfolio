@@ -7,11 +7,9 @@ import { FaJava } from "react-icons/fa";
 import {
   SiAmazonaws,
   SiDocker,
-  SiExpress,
   SiFfmpeg,
   SiGithubactions,
   SiHibernate,
-  SiJavascript,
   SiLinux,
   SiMongodb,
   SiMysql,
@@ -41,12 +39,10 @@ import { useLocale } from "@/lib/useLocale";
 const skillIcons: Readonly<Record<string, IconType>> = {
   java: FaJava,
   typescript: SiTypescript,
-  javascript: SiJavascript,
   python: SiPython,
   "spring-boot": SiSpringboot,
   nodejs: SiNodedotjs,
   nestjs: SiNestjs,
-  express: SiExpress,
   swagger: SiSwagger,
   react: SiReact,
   nextjs: SiNextdotjs,
@@ -70,12 +66,11 @@ const skillIcons: Readonly<Record<string, IconType>> = {
 
 /**
  * Brand colors revealed on hover. Black/white brands (Next.js, Vercel,
- * Express, Prisma) and generic items are left out and keep the text color.
+ * Prisma) and generic items are left out and keep the text color.
  */
 const brandColors: Readonly<Record<string, string>> = {
   java: "#007396",
   typescript: "#3178C6",
-  javascript: "#F7DF1E",
   python: "#3776AB",
   "spring-boot": "#6DB33F",
   nodejs: "#5FA04E",

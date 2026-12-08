@@ -30,7 +30,7 @@ const translations = {
       role: "Software Engineer",
       location: "Brazil",
       summary:
-        "I build backend and web systems with Java, Spring Boot, Node.js, and TypeScript. Beyond the code, I handle the architecture and work with clients to define what gets built.",
+        "I build backend and web systems with Java, Spring Boot, Node.js, and TypeScript, and lately a lot of AI and LLM-based features. I also handle the architecture and work with clients to define what gets built.",
       photoAlt: "Photo of Lucas Medici",
     },
     about: {
@@ -50,13 +50,14 @@ const translations = {
           period: "2024 - Present",
           summary:
             "I joined as an intern and I'm now the team's main developer. I own the API architecture, " +
-            "business rules, and integrations across the backend and web systems, and I also manage " +
-            "projects.",
+            "business rules, and integrations across the backend, web systems, and AI/LLM features, and " +
+            "I also manage projects.",
           highlights: [
             "Led the migration of a legacy Visual Basic system to a web platform.",
             "Designed the architecture of the work order system: REST APIs, status workflows, and business rules.",
+            "Built AI and LLM-based features integrated into the company's systems.",
             "Contributed to the IoT monitoring platform, with Python services and anomaly detection.",
-            "Gather requirements directly with clients and users.",
+            "Worked directly with clients and users to define requirements and prioritize features.",
           ],
           stack: [
             "Next.js",
@@ -131,7 +132,7 @@ const translations = {
       role: "Engenheiro de Software",
       location: "Brasil",
       summary:
-        "Desenvolvo sistemas backend e web com Java, Spring Boot, Node.js e TypeScript. Além do código, cuido da arquitetura e trabalho junto com o cliente para definir o que vai ser construído.",
+        "Desenvolvo sistemas backend e web com Java, Spring Boot, Node.js e TypeScript e, ultimamente, muitas funcionalidades com IA e LLMs. Também cuido da arquitetura e trabalho junto com o cliente para definir o que vai ser construído.",
       photoAlt: "Foto de Lucas Medici",
     },
     about: {
@@ -151,13 +152,14 @@ const translations = {
           period: "2024 - hoje",
           summary:
             "Entrei como estagiário e hoje sou o principal desenvolvedor do time. Cuido da arquitetura " +
-            "das APIs, das regras de negócio e das integrações dos sistemas backend e web, e também " +
-            "faço a gestão de projetos.",
+            "das APIs, das regras de negócio e das integrações do backend, dos sistemas web e das " +
+            "funcionalidades de IA/LLM, e também faço a gestão de projetos.",
           highlights: [
             "Liderei a migração de um sistema legado em Visual Basic para uma plataforma web.",
             "Arquitetei o sistema de ordens de serviço: APIs REST, fluxos de status e regras de negócio.",
+            "Desenvolvi funcionalidades com IA e LLMs integradas aos sistemas da empresa.",
             "Participei do desenvolvimento da plataforma de monitoramento IoT, com serviços em Python e detecção de anomalias.",
-            "Levanto requisitos direto com os clientes e usuários dos sistemas.",
+            "Trabalhei direto com clientes e usuários para definir requisitos e priorizar funcionalidades.",
           ],
           stack: [
             "Next.js",
