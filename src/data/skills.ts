@@ -37,7 +37,6 @@ export const skillGroups: readonly SkillGroup[] = [
     items: [
       { id: "java", name: "Java" },
       { id: "typescript", name: "TypeScript" },
-      { id: "javascript", name: "JavaScript" },
       { id: "python", name: "Python" },
       { id: "sql", name: "SQL" },
     ],
@@ -48,7 +47,6 @@ export const skillGroups: readonly SkillGroup[] = [
       { id: "spring-boot", name: "Spring Boot" },
       { id: "nodejs", name: "Node.js" },
       { id: "nestjs", name: "NestJS" },
-      { id: "express", name: "Express" },
       { id: "swagger", name: "Swagger" },
     ],
   },
