@@ -17,7 +17,8 @@ export const siteUrl = new URL(
 const ptBr = t("pt-br");
 
 // Approved by the owner (issue #5, updated 2026-12-08): name, role and focus.
-export const siteTitle = `${profile.name} · ${ptBr.hero.role} · IA & LLMs`;
+// Kept in English so it reads the same in both languages.
+export const siteTitle = `${profile.name} · ${t("en").hero.role} · AI & LLMs`;
 
 // Approved by the owner (issue #2): name, role and main technologies, for
 // search results and link previews.
