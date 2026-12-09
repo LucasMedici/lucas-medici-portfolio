@@ -29,8 +29,9 @@ const translations = {
     hero: {
       role: "Software Engineer",
       location: "Brazil",
+      focus: "Applied AI & LLM systems",
       summary:
-        "I build backend and web systems with Java, Spring Boot, Node.js, and TypeScript, and lately a lot of AI and LLM-based features. I also handle the architecture and work with clients to define what gets built.",
+        "I build backend, web, and AI/LLM-powered systems with Java, Spring Boot, Node.js, and TypeScript. I also handle the architecture and work with clients to define what gets built.",
       photoAlt: "Photo of Lucas Medici",
     },
     about: {
@@ -131,8 +132,9 @@ const translations = {
     hero: {
       role: "Engenheiro de Software",
       location: "Brasil",
+      focus: "Applied AI & LLM systems",
       summary:
-        "Desenvolvo sistemas backend e web com Java, Spring Boot, Node.js e TypeScript e, ultimamente, muitas funcionalidades com IA e LLMs. Também cuido da arquitetura e trabalho junto com o cliente para definir o que vai ser construído.",
+        "Desenvolvo sistemas backend, web e com IA/LLMs usando Java, Spring Boot, Node.js e TypeScript. Também cuido da arquitetura e trabalho junto com o cliente para definir o que vai ser construído.",
       photoAlt: "Foto de Lucas Medici",
     },
     about: {
