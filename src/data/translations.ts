@@ -132,7 +132,7 @@ const translations = {
     hero: {
       role: "Engenheiro de Software",
       location: "Brasil",
-      focus: "IA aplicada & sistemas com LLMs",
+      focus: "Applied AI & LLM systems",
       summary:
         "Desenvolvo sistemas backend, web e com IA/LLMs usando Java, Spring Boot, Node.js e TypeScript. Também cuido da arquitetura e trabalho junto com o cliente para definir o que vai ser construído.",
       photoAlt: "Foto de Lucas Medici",
