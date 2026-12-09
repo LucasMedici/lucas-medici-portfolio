@@ -47,7 +47,7 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className="text-muted-foreground">
-            {texts.hero.role} · {texts.hero.location}
+            {texts.hero.role} · {texts.hero.focus}
           </p>
           <div className="mt-2 flex flex-wrap gap-x-5 text-[15px] md:mt-4 md:gap-y-2">
             <a
